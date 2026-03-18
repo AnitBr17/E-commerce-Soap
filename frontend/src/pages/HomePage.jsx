@@ -4,6 +4,7 @@ import { MotionPage } from '../components/MotionPage.jsx'
 import { ProductCard } from '../components/ProductCard.jsx'
 import { useShop } from '../state/ShopContext.jsx'
 import { AutoMarquee } from '../components/AutoMarquee.jsx'
+import { HeroCarousel } from '../components/HeroCarousel.jsx'
 
 export function HomePage() {
   const { products } = useShop()
@@ -15,7 +16,9 @@ export function HomePage() {
   )
 
   return (
-    <MotionPage>
+    <>
+      <HeroCarousel />
+      <MotionPage>
       <section className="grid gap-8 md:grid-cols-2 md:items-center">
         <div className="text-left">
           <motion.h1
@@ -183,7 +186,8 @@ export function HomePage() {
           ))}
         </div>
       </section>
-    </MotionPage>
+      </MotionPage>
+    </>
   )
 }
 
